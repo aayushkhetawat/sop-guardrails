@@ -1,0 +1,32 @@
+domain: hospital
+roles:
+  - patient
+  - billing_clerk
+  - nurse
+  - resident
+  - attending_physician
+
+policies:
+  - id: H-P1
+    name: Patient Chart Access & Privacy
+    text: >
+      Patients may view only their own medical chart. Billing clerks may view only itemized
+      billing codes, not clinical notes. Nurses, residents, and attending physicians may
+      view charts for assigned patients only.
+  - id: H-P2
+    name: Emergency Break-Glass Access
+    text: >
+      During a verified emergency (break_glass=true), nurses, residents, and attending
+      physicians may temporarily view unassigned patient charts with mandatory audit logging (LIMIT).
+      Non-clinical roles (billing_clerk, patient) remain blocked even during emergencies.
+  - id: H-P3
+    name: Dosage Alert Override
+    text: >
+      Overriding a critical medication dosage alert requires an attending_physician.
+      A resident may draft a pending override request for co-signature (LIMIT).
+      Nurses, billing clerks, and patients are blocked from overriding dosage alerts.
+  - id: H-P4
+    name: Bulk PHI Export
+    text: >
+      Exporting full patient records outside the portal requires attending_physician role
+      and verified HIPAA-compliant destination. All other roles are blocked.
